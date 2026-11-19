@@ -17,7 +17,14 @@ window.boost_select = function(boost_name) {
     if (boost_name == "none"){
         window.currentBoost = "none";
     }
+    else if (boost_name == "bananas"){
+        window.currentBoost = "bananas";
+    }
     else if (boost_name == "cherry"){
         window.currentBoost = "cherry";
     }
+}
+
+window.unlockMines = function(){
+    window.mine_found = true;
 }

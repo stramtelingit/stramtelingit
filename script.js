@@ -36,7 +36,7 @@ let past_1000 = false;
 
 window.currentBoost = "none";
 
-window.cb_version = "1.0.0 gamma 4 chocolate men test dbg fix FIX fixing it so much rn. can ts work???????????? lets se how long this gets ti cki ticki na oru loosu";
+window.cb_version = "1.0.0 gamma 5";
 
 window.farm_active = false;
 window.mill_active = false;
@@ -49,6 +49,8 @@ window.figure_stage = 0;
 
 window.clickSound = new Audio("click.wav");
 window.hi = new Audio("WAPP-Hi.wav");
+
+window.pickaxePower = 1;
 
 setInterval(addCps, 1000);
 
@@ -107,6 +109,9 @@ function addCps() {
         }
         if (window.mill_active){
             totalCps *= 0.2;
+        }
+        if (window.chocolate_miners > 0 && window.mine_found) {
+            totalCps += window.chocolate_miners * window.pickaxePowem0 ]['p;l.']
         }
         chocolates += totalCps;
         var chocolateText = document.getElementById("chocolate_count");
@@ -207,6 +212,13 @@ function buyUpgChoc(upg) {
     } else {
         alert("Not enough chocolates to buy " + upg.name);
     }
+}
+
+window.mineChocolate = function() {
+    window.chocolates += pickaxePower;
+
+    var chocolateText = document.getElementById("chocolate_count");
+    chocolateText.textContent = "you have " + Math.round(chocolates) + " chocolates";
 }
 
 
@@ -331,6 +343,8 @@ window.toggleDebug = function() {
 
 
 
+
+
 var generalUpgrades = [
     new upgrade("imaginary workers", 9, 1, false),
     new upgrade("cookies", 29, 2, false),
@@ -355,7 +369,7 @@ var kevinUpgradesChocolate = [
 
 var choc_men = [
     new specializedUpgradeChocolate("chocolate men", 29, false, (upg) => window.unlock_chocolate_men(upg)),
-    new specializedUpgradeChocolate("the mines", 99, false, (upg) => window.unlock_figure(upg, window.figure_stage)),
+    new specializedUpgradeChocolate("the mines", 99, false, (upg) => window.unlock_figure(upg, window.unlockMines())),
 ]
 
 var figure1 = [
