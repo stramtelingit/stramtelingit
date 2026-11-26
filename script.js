@@ -219,7 +219,7 @@ function buyUpgChoc(upg) {
 
 window.mineChocolate = function() {
     window.chocolates += window.pickaxePower;
-    window.click_mine
+    window.click_mine.play();
 
     var chocolateText = document.getElementById("chocolate_count");
     chocolateText.textContent = "you have " + Math.round(chocolates) + " chocolates";
