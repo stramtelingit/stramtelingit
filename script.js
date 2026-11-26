@@ -36,7 +36,7 @@ let past_1000 = false;
 
 window.currentBoost = "none";
 
-window.cb_version = "1.0.0 gamma 5";
+window.cb_version = "1.0.0 gamma 6";
 
 window.farm_active = false;
 window.mill_active = false;
@@ -49,6 +49,7 @@ window.figure_stage = 0;
 
 window.clickSound = new Audio("click.wav");
 window.hi = new Audio("WAPP-Hi.wav");
+window.click_mine = new Audio("mine.wav");
 
 window.pickaxePower = 1;
 
@@ -111,7 +112,9 @@ function addCps() {
             totalCps *= 0.2;
         }
         if (window.chocolate_miners > 0 && window.mine_found) {
-            totalCps += window.chocolate_miners * window.pickaxePowem0 ]['p;l.']
+            const minerBonus = (Number(window.chocolate_miners) || 0) *
+                (Number(window.pickaxePower) || 0);
+            totalCps += minerBonus;
         }
         chocolates += totalCps;
         var chocolateText = document.getElementById("chocolate_count");
@@ -215,7 +218,8 @@ function buyUpgChoc(upg) {
 }
 
 window.mineChocolate = function() {
-    window.chocolates += pickaxePower;
+    window.chocolates += window.pickaxePower;
+    window.click_mine
 
     var chocolateText = document.getElementById("chocolate_count");
     chocolateText.textContent = "you have " + Math.round(chocolates) + " chocolates";
@@ -364,7 +368,7 @@ var kevinUpgrades = [
 
 var kevinUpgradesChocolate = [
     new specializedUpgradeChocolate("chocolate men", 29, false, (upg) => window.unlock_chocolate_men(upg)),
-    new specializedUpgradeChocolate("the mines", 99, false, (upg) => window.unlock_figure(upg, window.figure_stage)),
+    new specializedUpgradeChocolate("the mines", 99, false, (upg) => window.unlockMines()),
 ]
 
 var choc_men = [

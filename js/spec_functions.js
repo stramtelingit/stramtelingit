@@ -27,4 +27,12 @@ window.boost_select = function(boost_name) {
 
 window.unlockMines = function(){
     window.mine_found = true;
+    const mine = document.getElementById("chocolate_mines");
+    const mineButton = document.getElementById("mine_chocolate");
+    if (mine) {
+        mine.style.display = "block";
+    }
+    if (mineButton) {
+        mineButton.hidden = false;
+    }
 }
